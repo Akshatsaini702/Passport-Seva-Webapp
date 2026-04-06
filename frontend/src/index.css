@@ -1,0 +1,313 @@
+@import "tailwindcss";
+@source "./";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Primary palette */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* Accent palette */
+  --color-accent-50: #fdf4ff;
+  --color-accent-400: #c084fc;
+  --color-accent-500: #a855f7;
+  --color-accent-600: #9333ea;
+
+  /* Surface colors — renamed to avoid compound-name conflicts */
+  --color-surface: #ffffff;
+  --color-surfacealt: #f8fafc;
+  --color-surfacedark: #0f172a;
+  --color-surfacecard: #ffffff;
+
+  /* Border */
+  --color-bdcolor: #e2e8f0;
+
+  /* Text colors — renamed to avoid text-text-* naming conflicts */
+  --color-content: #0f172a;
+  --color-subcontent: #475569;
+  --color-muted: #94a3b8;
+
+  /* Status colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+}
+
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-content);
+  background: var(--color-surfacealt);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ===== DARK MODE ===== */
+html.dark body {
+  background: #0b1120;
+  color: #e2e8f0;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+/* Dark mode surfaces */
+html.dark .bg-white,
+html.dark .bg-surface {
+  background-color: #1e293b !important;
+}
+
+html.dark .bg-surfacealt {
+  background-color: #0b1120 !important;
+}
+
+html.dark .bg-surfacecard {
+  background-color: #1e293b !important;
+}
+
+/* Dark mode text */
+html.dark .text-content {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-subcontent {
+  color: #94a3b8 !important;
+}
+
+html.dark .text-muted {
+  color: #64748b !important;
+}
+
+/* Dark mode borders */
+html.dark .border-bdcolor {
+  border-color: #334155 !important;
+}
+
+/* Dark mode cards & containers */
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #1e293b !important;
+}
+
+html.dark .bg-blue-50 {
+  background-color: rgba(37, 99, 235, 0.15) !important;
+}
+
+html.dark .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+}
+
+html.dark .bg-green-50 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+}
+
+html.dark .bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+}
+
+html.dark .bg-indigo-50 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+html.dark .bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+}
+
+html.dark .bg-primary-50 {
+  background-color: rgba(37, 99, 235, 0.15) !important;
+}
+
+/* Dark mode status badges */
+html.dark .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+}
+html.dark .bg-blue-100 {
+  background-color: rgba(37, 99, 235, 0.2) !important;
+}
+html.dark .bg-purple-100 {
+  background-color: rgba(168, 85, 247, 0.2) !important;
+}
+html.dark .bg-green-100 {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+}
+html.dark .bg-red-100 {
+  background-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+/* Dark mode glass navbar */
+html.dark .glass {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: #334155;
+}
+
+/* Dark mode form inputs */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+}
+
+/* Dark mode mobile menu */
+html.dark .md\:hidden .bg-white {
+  background-color: #1e293b !important;
+}
+
+/* Dark mode hover states */
+html.dark .hover\:bg-gray-50:hover {
+  background-color: #334155 !important;
+}
+
+html.dark .hover\:bg-gray-100:hover {
+  background-color: #334155 !important;
+}
+
+/* Dark mode specific card borders */
+html.dark .border-primary-200 {
+  border-color: rgba(37, 99, 235, 0.3) !important;
+}
+html.dark .border-blue-200 {
+  border-color: rgba(37, 99, 235, 0.3) !important;
+}
+html.dark .border-amber-200 {
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+html.dark .border-green-200 {
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: 3px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.4s ease-out forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Status timeline */
+.timeline-connector {
+  position: absolute;
+  left: 19px;
+  top: 40px;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-bdcolor), transparent);
+}
+
+html.dark .timeline-connector {
+  background: linear-gradient(to bottom, #334155, transparent);
+}
+
+/* Dark mode transition */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 0s;
+}
+
+html.dark-transition *,
+html.dark-transition {
+  transition-duration: 0.3s !important;
+  transition-timing-function: ease !important;
+}
